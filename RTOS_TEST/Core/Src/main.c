@@ -22,6 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "app_ota.h"
 #include "config.h"
 #include <string.h>
 
@@ -166,6 +167,7 @@ int main(void)
     __HAL_RCC_CLEAR_RESET_FLAGS();
   }
   DBG_LOG("RTOS app start\r\n");
+  app_isp_listen_start(&huart1);
 
   /* USER CODE END 2 */
 
@@ -478,9 +480,8 @@ void StartLogTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-
-    DBG_LOG("Task3\r\n");
-    osDelay(1000);
+    app_isp_poll(&huart1);
+    osDelay(2);
   }
   /* USER CODE END StartLogTask */
 }
