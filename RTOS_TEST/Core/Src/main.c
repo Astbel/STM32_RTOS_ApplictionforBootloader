@@ -109,7 +109,7 @@ static void BootLog(const char *s)
 }
 
 #if DEBUG_LOG
-#define DBG_LOG(msg) BootLog(msg)
+#define DBG_LOG(msg) do { if (!app_isp_is_enabled()) BootLog(msg); } while (0)
 #else
 #define DBG_LOG(msg) do { (void)(msg); } while (0)
 #endif
@@ -118,7 +118,7 @@ static int InitIwdgSafe(void)
 {
   hiwdg.Instance = IWDG;
   hiwdg.Init.Prescaler = IWDG_PRESCALER_32;
-  hiwdg.Init.Reload = 1000;
+  hiwdg.Init.Reload = 8000;
   if (HAL_IWDG_Init(&hiwdg) != HAL_OK)
     return -1;
   return 0;
@@ -172,6 +172,7 @@ int main(void)
   /* USER CODE END 2 */
 
   /* Init scheduler */
+  BootLog("RTOS pre-kernel\r\n");
   DBG_LOG("K0\r\n");
   if (osKernelInitialize() != osOK) {
     DBG_LOG("K0F\r\n");
@@ -251,6 +252,7 @@ int main(void)
   /* pre-scheduler LED loop removed */
 /* USER CODE END 1 */
   /* Start scheduler */
+  BootLog("RTOS kernel start 123\r\n");
   DBG_LOG("K2\r\n");
   if (osKernelStart() != osOK) {
     DBG_LOG("K2F\r\n");
@@ -336,7 +338,7 @@ static void MX_IWDG_Init(void)
   /* USER CODE END IWDG_Init 1 */
   hiwdg.Instance = IWDG;
   hiwdg.Init.Prescaler = IWDG_PRESCALER_32;
-  hiwdg.Init.Reload = 1000;
+  hiwdg.Init.Reload = 8000;
   if (HAL_IWDG_Init(&hiwdg) != HAL_OK)
   {
     Error_Handler();
@@ -442,7 +444,7 @@ void StartKeyTask(void *argument)
   {
 
     // while(1);
-    DBG_LOG("Task1\r\n");
+    DBG_LOG("Task1 123\r\n");
     osDelay(1000);
   }
   /* USER CODE END 5 */
@@ -461,7 +463,7 @@ void StartLedTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-    DBG_LOG("Task2\r\n");
+    DBG_LOG("Task2 456\r\n");
     osDelay(1000);
   }
   /* USER CODE END StartLedTask */

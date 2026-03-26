@@ -452,6 +452,11 @@ void app_isp_poll(UART_HandleTypeDef *huart)
     }
 }
 
+uint8_t app_isp_is_enabled(void)
+{
+    return g_isp.enabled;
+}
+
 int app_isp_run(UART_HandleTypeDef *huart)
 {
     isp_state_t st = {0};

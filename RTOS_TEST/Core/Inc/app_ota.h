@@ -21,6 +21,7 @@ typedef struct
 void app_isp_listen_start(UART_HandleTypeDef *huart);
 void app_isp_listen_stop(UART_HandleTypeDef *huart);
 void app_isp_poll(UART_HandleTypeDef *huart);
+uint8_t app_isp_is_enabled(void);
 void enable_ota_request(void);
 
 #endif /* INC_APP_OTA_H_ */
